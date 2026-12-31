@@ -1,0 +1,123 @@
+/* Theme: change these colours to restyle the whole site */
+:root{--bg:#0e0f1c;--card:#171930;--line:#2b2e4f;--text:#eef0ff;--muted:#aeb3d1;--accent:#9b8cff;--blue:#5aa9ff;color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{background:var(--bg);color:var(--text);font:400 1rem/1.7 Figtree,system-ui,sans-serif;overflow-wrap:anywhere}
+h1,h2,h3{font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.15}
+h1{font-size:clamp(3rem,10vw,6rem);letter-spacing:-.03em}
+h2{font-size:clamp(1.8rem,4vw,2.5rem);margin-bottom:1.5rem}
+h3{font-size:1.25rem;margin-bottom:.6rem}
+h3 i,.contact i,.accent{color:var(--accent)}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.wrap{width:min(1080px,100% - 2.5rem);margin-inline:auto}
+section{padding-block:4.5rem}
+.skip{position:absolute;left:-999px}
+.skip:focus{left:1rem;top:1rem;z-index:20;background:var(--card);padding:.5rem 1rem}
+
+/* Navigation */
+header{position:sticky;top:0;z-index:10;background:#0e0f1ce8;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav{display:flex;justify-content:space-between;align-items:center;min-height:64px}
+.logo{font:700 1.2rem "Bricolage Grotesque",sans-serif;text-decoration:none}
+#menu{display:flex;gap:1.4rem;list-style:none}
+#menu a{text-decoration:none;color:var(--muted);border-bottom:2px solid transparent;transition:.2s}
+#menu a:hover,#menu a.active{color:var(--text);border-color:var(--accent)}
+#menu-btn{display:none;background:none;border:0;color:var(--text);font-size:1.4rem;padding:.4rem;cursor:pointer}
+
+/* Hero */
+.hero{display:grid;grid-template-columns:1.6fr 1fr;gap:3rem;align-items:center;min-height:calc(100vh - 64px)}
+.role{font-size:clamp(1.3rem,3vw,1.8rem);font-weight:600;color:var(--accent);margin:.5rem 0 1rem}
+.lead,.prose{max-width:65ch;color:var(--muted);font-size:1.1rem}
+.actions{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.5rem}
+.btn{display:inline-block;padding:.7rem 1.4rem;border:1px solid var(--line);border-radius:8px;background:transparent;color:var(--text);font:600 1rem Figtree,sans-serif;text-decoration:none;cursor:pointer;transition:translate .2s,border-color .2s}
+.btn:hover{translate:0 -2px;border-color:var(--accent)}
+.primary{background:linear-gradient(120deg,var(--accent),var(--blue));color:#0e0f1c;border:0}
+.off{border-style:dashed;color:var(--muted);cursor:default}
+.off:hover{translate:none;border-color:var(--line)}
+.social{display:flex;gap:1.2rem;font-size:1.7rem;margin-top:1.5rem}
+.social a:hover{color:var(--accent)}
+/* Profile photo: the arch shape is the page's signature element */
+.photo{width:min(320px,100%);aspect-ratio:4/5;justify-self:center;display:grid;place-items:center;object-fit:cover;border:2px solid var(--accent);border-radius:999px 999px 16px 16px;background:var(--card);color:var(--muted);box-shadow:14px 14px 0 #5aa9ff33}
+
+/* Cards and grids */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:1.25rem}
+.two{grid-template-columns:repeat(auto-fit,minmax(min(380px,100%),1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:1.5rem}
+.card,.reveal{transition:opacity .6s,transform .6s,translate .2s,border-color .2s}
+article.card:hover{translate:0 -4px;border-color:var(--accent)}
+.card>p{color:var(--muted)}
+.card>p.accent{color:var(--accent)}
+.card ul:not(.tags){padding-left:1.2rem;margin-top:.8rem;color:var(--muted)}
+.tags{display:flex;flex-wrap:wrap;gap:.5rem;list-style:none}
+.tags li{border:1px solid var(--line);border-radius:99px;padding:.15rem .8rem;font-size:.9rem}
+.timeline{border-left:4px solid var(--accent)}
+.project{display:flex;flex-direction:column}
+.project .tags{margin-top:1rem}
+.project .actions{margin-top:auto;padding-top:1.5rem}
+.cover{font-size:3rem;text-align:center;padding:2.2rem;margin-bottom:1.2rem;border-radius:10px;background:linear-gradient(135deg,#2a2460,#163a66)}
+
+/* Contact */
+.contact{display:grid;grid-template-columns:1fr 1.3fr;gap:2rem;align-items:start}
+form{display:flex;flex-direction:column}
+label{font-weight:600;margin-bottom:.3rem}
+input,textarea{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:.7rem;color:var(--text);font:inherit;resize:vertical}
+[aria-invalid="true"]{border-color:#ff7b8a}
+small{color:#ff9aa6;min-height:1.6rem}
+.note{font-size:.9rem;margin-top:.8rem}
+
+footer{border-top:1px solid var(--line);padding-block:2rem;text-align:center;color:var(--muted)}
+#top{position:fixed;right:1rem;bottom:1rem;width:44px;height:44px;display:grid;place-items:center;border-radius:50%;background:var(--accent);color:#0e0f1c;opacity:0;visibility:hidden;transition:.3s}
+#top.show{opacity:1;visibility:visible}
+
+/* Scroll reveal (classes are added by script.js) */
+.reveal{opacity:0;transform:translateY(24px)}
+.reveal.visible{opacity:1;transform:none}
+
+/* Tablet and mobile */
+@media (max-width:860px){
+  #menu-btn{display:block}
+  #menu{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:.8rem;padding:1.25rem;background:var(--bg);border-bottom:1px solid var(--line);max-height:calc(100vh - 64px);overflow-y:auto}
+  #menu.open{display:flex}
+  .hero,.contact{grid-template-columns:1fr}
+  .hero{padding-block:3rem}
+  .photo{width:220px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{transition:none!important}
+}
+
+/* ===== Version 2: centred blue design with light animations ===== */
+:root{--bg:#0a1120;--card:#121c33;--line:#243456;--accent:#5ab0ff;--blue:#a78bfa}
+header{background:#0a1120e8}
+.hero{grid-template-columns:1fr;justify-items:center;align-content:center;text-align:center;gap:2rem;padding-block:3rem}
+.hero .photo{order:-1;width:220px;aspect-ratio:1;border-radius:50%;animation:float 5s ease-in-out infinite}
+.hero .lead{margin-inline:auto}
+.hero .actions,.hero .social{justify-content:center}
+.cover{background:linear-gradient(135deg,#12355f,#32245f)}
+
+/* 1. Hero text rises in, one line after another */
+.hero>div:not(.photo)>*{animation:rise .7s backwards}
+.hero>div:not(.photo)>:nth-child(2){animation-delay:.15s}
+.hero>div:not(.photo)>:nth-child(3){animation-delay:.3s}
+.hero>div:not(.photo)>:nth-child(4){animation-delay:.45s}
+.hero>div:not(.photo)>:nth-child(5){animation-delay:.6s}
+
+/* 2. Typing cursor */
+.role{min-height:1.7em}
+.typing::after{content:"|";animation:blink .8s steps(1) infinite}
+
+/* 3. Heading underline grows on scroll */
+h2::after{content:"";display:block;width:70px;height:4px;margin-top:.5rem;border-radius:4px;background:linear-gradient(90deg,var(--accent),var(--blue));transition:width .8s .3s}
+h2.reveal:not(.visible)::after{width:0}
+.contact h2::after{margin-bottom:.5rem}
+
+/* 4. Cards appear slightly one after another; skill tags lift on hover */
+.grid .card:nth-child(even){transition-delay:.15s,.15s,0s,0s}
+.tags li{transition:translate .2s,border-color .2s}
+.tags li:hover{translate:0 -3px;border-color:var(--accent)}
+
+@keyframes rise{from{opacity:0;transform:translateY(20px)}}
+@keyframes float{50%{translate:0 -10px;box-shadow:0 24px 40px #5ab0ff33}}
+@keyframes blink{50%{opacity:0}}
+@media (prefers-reduced-motion:reduce){*,*::after{animation:none!important;transition:none!important}}
